@@ -1,0 +1,146 @@
+% 1.- PINTANDO EJES
+line([0 1.5], [0 0], [0 0], 'Linewidth',2, 'Color','red');
+line([0 0],[0 1.5], [0 0], 'Linewidth', 2, 'Color','magenta');
+hold on
+grid on
+
+
+%2.- PINTAR ARTICULACIONES
+% DEFINIENDO PARÁMETROS DE LA ARTICULACIÓN 1
+L1 = input( "Introduce la longitud del eslabon 1 [m]: ");
+theta1 = input ("Introduce el angulo theta1 [RAD]: ");
+l1x  =L1*cos(theta1);
+l1y = L1*sin(theta1);
+joint_1 = [0 0]';
+joint_2 = [l1x l1y]';
+scatter(joint_1(1), joint_1(2), 'filled', 'black');
+scatter(l1x, l1y, 'filled', 'black');
+
+% DEFINIENDO PARÁMETROS DE LA ARTICULACIÓN 2
+L2 = input("Introduce la longitud del eslabon 2 [m]: ");
+theta2 = input ("Introduce el angulo theta2 [RAD]: ");
+l2x = L2*cos(theta1+theta2);
+l2y = L2*sin(theta1+theta2);
+EF = [l1x+l2x l1y+l2y]';
+scatter (EF(1), EF(2));
+
+%DIBUJANDO LOS ESLABONES
+%Dibuja el primer eslabon
+%ESLABON 1 - JOINT1 -> JOINT2
+line ([joint_1(1) joint_2(1)],[joint_1(2) joint_2(2)],'LineWidth',2,'Color','Black')
+
+%ESLABON 2 - JOINT2 ->EF
+line ([joint_2(1) EF(1)], [joint_2(2) EF(2)],'LineWidth',2,'Color','Black')
+
+%% 3.- SIMULACIÓN
+
+% Los dos eslabones avanzarán 45 grados respecto
+% a su posición inicial
+
+delta1_final = deg2rad(45);
+delta2_final = deg2rad(45);
+
+% PASO DE MOVIMIENTO
+paso = deg2rad(1);
+
+%% PRIMERO SE MUEVE EL ESLABÓN 1
+
+for delta1 = 0:paso:delta1_final
+
+% El eslabón 1 cambia su ángulo
+theta1_sim = theta1 + delta1;
+
+% El eslabón 2 todavía NO cambia
+theta2_sim = theta2;
+
+% Posición del extremo del eslabón 1
+l1x = L1*cos(theta1_sim);
+l1y = L1*sin(theta1_sim);
+
+% Posición del extremo del eslabón 2
+l2x = L2*cos(theta1_sim + theta2_sim);
+l2y = L2*sin(theta1_sim + theta2_sim);
+
+% Posición final
+EFx = l1x + l2x;
+EFy = l1y + l2y;
+
+% Borrar dibujo anterior
+cla
+
+% Ejes
+line([0 1.5], [0 0], 'Linewidth',2, 'Color','red');
+line([0 0], [0 1.5], 'Linewidth',2, 'Color','magenta');
+hold on
+grid on
+
+% Articulaciones
+scatter(0,0,'filled','black');
+scatter(l1x,l1y,'filled','black');
+scatter(EFx,EFy,'filled','black');
+
+% Eslabón 1
+line([0 l1x],[0 l1y],'LineWidth',2,'Color','black');
+
+% Eslabón 2
+line([l1x EFx],[l1y EFy],'LineWidth',2,'Color','black');
+
+axis equal
+xlim([-L1-L2 L1+L2])
+ylim([-L1-L2 L1+L2])
+
+drawnow
+pause(0.05)
+
+end
+
+%% DESPUÉS SE MUEVE EL ESLABÓN 2
+
+for delta2 = 0:paso:delta2_final
+
+% El eslabón 1 permanece en su nueva posición
+theta1_sim = theta1 + delta1_final;
+
+% El eslabón 2 comienza a moverse
+theta2_sim = theta2 + delta2;
+
+% Posición del extremo del eslabón 1
+l1x = L1*cos(theta1_sim);
+l1y = L1*sin(theta1_sim);
+
+% Posición del extremo del eslabón 2
+l2x = L2*cos(theta1_sim + theta2_sim);
+l2y = L2*sin(theta1_sim + theta2_sim);
+
+% Posición final
+EFx = l1x + l2x;
+EFy = l1y + l2y;
+
+% Borrar dibujo anterior
+cla
+
+% Ejes
+line([0 1.5], [0 0], 'Linewidth',2, 'Color','red');
+line([0 0], [0 1.5], 'Linewidth',2, 'Color','magenta');
+hold on
+grid on
+
+% Articulaciones
+scatter(0,0,'filled','black');
+scatter(l1x,l1y,'filled','black');
+scatter(EFx,EFy,'filled','black');
+
+% Eslabón 1
+line([0 l1x],[0 l1y],'LineWidth',2,'Color','black');
+
+% Eslabón 2
+line([l1x EFx],[l1y EFy],'LineWidth',2,'Color','black');
+
+axis equal
+xlim([-L1-L2 L1+L2])
+ylim([-L1-L2 L1+L2])
+
+drawnow
+pause(0.05)
+
+end
